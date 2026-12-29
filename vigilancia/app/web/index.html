@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22304a">
+<title>Vigilancia</title>
+<link rel="icon" href="/estatico/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/estatico/estilo.css">
+<script type="module" src="/estatico/app.js"></script>
+</head>
+<body>
+<main id="entrada" hidden>
+  <form id="f-entrar">
+    <h1>Vigilancia</h1>
+    <label>Usuario <input name="usuario" autocomplete="username" autocapitalize="none" required></label>
+    <label>Contraseña <input name="clave" type="password" autocomplete="current-password" required></label>
+    <p class="aviso" role="alert"></p>
+    <button class="principal">Entrar</button>
+  </form>
+</main>
+
+<div id="panel" hidden>
+  <header>
+    <h1>Vigilancia</h1>
+    <button id="agregar">Agregar cámara</button>
+    <button id="salir">Salir</button>
+  </header>
+  <main id="rejilla"></main>
+  <section id="vacio" hidden>
+    <h2>Agrega tu primera cámara</h2>
+    <p>Necesitas su IP, el usuario y la contraseña. Puedes probar la conexión antes de guardar.</p>
+    <button class="principal" id="agregar-vacio">Agregar cámara</button>
+  </section>
+</div>
+
+<template id="t-camara">
+  <article class="camara">
+    <div class="imagen">
+      <video muted autoplay playsinline disableremoteplayback></video>
+      <p class="estado" role="status"></p>
+    </div>
+    <footer>
+      <h2></h2>
+      <output class="medida"></output>
+      <button class="ampliar">Ampliar</button>
+      <button class="completa" hidden>Pantalla completa</button>
+      <button class="editar">Editar</button>
+    </footer>
+  </article>
+</template>
+
+<dialog id="d-camara">
+  <form id="f-camara" novalidate>
+    <h2></h2>
+    <label>Nombre <input name="nombre" maxlength="60" autocomplete="off"></label>
+    <div class="par">
+      <label>IP de la cámara <input name="ip" inputmode="decimal" placeholder="192.168.1.69" autocomplete="off"></label>
+      <label>Puerto RTSP <input name="puerto_rtsp" type="number" min="1" max="65535"></label>
+    </div>
+    <div class="par">
+      <label>Usuario <input name="usuario" autocomplete="off" autocapitalize="none"></label>
+      <label>Contraseña <input name="clave" type="password" autocomplete="new-password"></label>
+    </div>
+    <label>Stream principal <input name="ruta_principal" autocomplete="off" autocapitalize="none">
+      <small>Alta calidad. Se usa al ampliar y para grabar.</small></label>
+    <label>Sub-stream <input name="ruta_sub" autocomplete="off" autocapitalize="none">
+      <small>Ligero. Se usa en la vista general y para detectar movimiento.</small></label>
+    <label class="casilla"><input name="activa" type="checkbox"> Cámara activa</label>
+    <div id="resultado" role="status"></div>
+    <p class="aviso" role="alert"></p>
+    <div class="acciones">
+      <button type="button" id="borrar" class="peligro">Borrar</button>
+      <button type="button" id="cancelar">Cancelar</button>
+      <button type="button" id="probar">Probar conexión</button>
+      <button class="principal">Guardar</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
